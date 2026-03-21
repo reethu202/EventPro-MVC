@@ -1,0 +1,40 @@
+@model IEnumerable<EventManager.Models.Event>
+
+@{
+    ViewData["Title"] = "ActiveEvents";
+}
+
+<div class="container">
+    <div class="d-flex justify-content-between mt-5 align-items-center mb-4">
+        <h2>Active Events</h2>
+        <a asp-action="Create" class="btn btn-secondary">+ Add New Event</a>
+    </div>
+
+    <table class="table table-hover shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Date & Time</th>
+                <th>Location</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model) {
+                <tr>
+                    <td class="fw-bold">@item.Title</td>
+                    <td>@item.Description</td>
+                    <td>@item.Date.ToShortDateString() at @item.Time</td>
+                    <td>@item.Location</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Edit</a>
+                        <form asp-action="Delete" asp-route-id="@item.Id" method="post" style="display:inline">
+                            <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Delete event?')">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,46 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+@* Hero Section *@
+<div class="p-5 mt-5 mb-4 bg-light rounded-3 shadow-sm border border-secondary-subtle">
+    <div class="container-fluid py-5 text-center">
+        <h1 class="display-4 fw-bold text-dark">Welcome to Event Pro!</h1>
+        <p class="fs-4 text-muted">A central hub to organize, track, and manage all your local gatherings.</p>
+        <div class="mt-4">
+            <a asp-controller="Events" asp-action="Index" class="btn btn-dark text-white btn-lg px-5 shadow-sm">Explore Events</a>
+            <a asp-controller="Events" asp-action="Create" class="btn btn-outline-dark btn-lg px-5 ms-2">Add New Event</a>
+        </div>
+    </div>
+</div>
+
+@* Feature Cards *@
+<div class="row g-4 py-3">
+    <div class="col-md-4 text-center">
+        <div class="card h-100 border-0 shadow-sm p-3">
+            <div class="card-body">
+                <div class="h1 mb-3">📅</div>
+                <h3 class="h5 fw-bold">Plan Ahead</h3>
+                <p class="text-muted small">Keep track of dates, times, and locations for all your upcoming events.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 text-center">
+        <div class="card h-100 border-0 shadow-sm p-3">
+            <div class="card-body">
+                <div class="h1 mb-3">🔒</div>
+                <h3 class="h5 fw-bold">Secure Access</h3>
+                <p class="text-muted small">Only registered members can create or edit, ensuring data integrity.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 text-center">
+        <div class="card h-100 border-0 shadow-sm p-3">
+            <div class="card-body">
+                <div class="h1 mb-3">⚡</div>
+                <h3 class="h5 fw-bold">Fast Management</h3>
+                <p class="text-muted small">Easily edit or delete events as community plans change over time.</p>
+            </div>
+        </div>
+    </div>
+</div>
